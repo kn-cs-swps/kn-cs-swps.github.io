@@ -1,0 +1,20 @@
+[
+	{
+		"label": "Tools",
+		"title": "GitHub Student Developer Pack",
+		"url": "https://education.github.com/pack",
+		"description": "A treasure chest of free dev tools, and our student status is the key! 🎁"
+	},
+	{
+		"label": "Video",
+		"title": "How to Speak (MIT)",
+		"url": "https://youtu.be/Unzc731iCUY",
+		"description": "Patrick Winston's legendary lecture. Say goodbye to presentation anxiety! 🎤"
+	},
+	{
+		"label": "Research",
+		"title": "Student Beauty and Grades (2022)",
+		"url": "https://www.sciencedirect.com/science/article/pii/S016517652200283X",
+		"description": "Do good looks boost our grades? A study compares in-person and remote classes. 🤔"
+	}
+]

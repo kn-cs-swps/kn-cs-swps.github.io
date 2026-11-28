@@ -1,0 +1,50 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+	const activities = await getCollection('activities');
+	return activities.map((activity) => ({
+		params: { slug: activity.id },
+		props: activity,
+	}));
+}
+type Props = CollectionEntry<'activities'>;
+
+const activity = Astro.props;
+const { title, description, date, status } = activity.data;
+const { Content } = await render(activity);
+---
+
+<Layout title={title} description={description}>
+	<a class="back" href="/activities">← All activities</a>
+	<article>
+		<div class="badges">
+			<span class:list={['badge', status]}>{status === 'upcoming' ? 'Upcoming' : 'Done'}</span>
+			<span class="badge">{date ? <FormattedDate date={date} /> : 'Date to be announced'}</span>
+		</div>
+		<h1>{title}</h1>
+		<p class="lead">{description}</p>
+		<hr />
+		<Content />
+	</article>
+</Layout>
+
+<style>
+	.back {
+		display: inline-block;
+		margin-bottom: 1.5rem;
+		text-decoration: none;
+		font-size: 0.95rem;
+	}
+	.lead {
+		font-size: 1.15rem;
+		color: var(--muted);
+	}
+	hr {
+		border: none;
+		border-top: 1px solid var(--border);
+		margin: 1.5rem 0;
+	}
+</style>

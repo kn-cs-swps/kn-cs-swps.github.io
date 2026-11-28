@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	activity: CollectionEntry<'activities'>;
+	headingLevel?: 2 | 3;
+}
+
+const { activity, headingLevel = 3 } = Astro.props;
+const { id, data } = activity;
+const Heading = `h${headingLevel}`;
+---
+
+<a class="card" href={`/activities/${id}/`}>
+	<div class="badges">
+		<span class:list={['badge', data.status]}>{data.status === 'upcoming' ? 'Upcoming' : 'Done'}</span>
+		<span class="badge">
+			{data.date ? <FormattedDate date={data.date} /> : 'Date to be announced'}
+		</span>
+	</div>
+	<Heading>{data.title}</Heading>
+	<p>{data.description}</p>
+</a>
