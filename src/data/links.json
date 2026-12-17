@@ -22,5 +22,18 @@
 		"title": "A Survival Guide to a PhD (Karpathy)",
 		"url": "https://cs.stanford.edu/people/karpathy/advice.html",
 		"description": "Everything Andrej Karpathy wishes someone had told him before entering the academic hunger games. 💻"
+	},
+	{
+  		"label": "Platform",
+  		"title": "Exercism",
+  		"url": "https://exercism.org/",
+  		"description": "A free, open-source platform to build fluency in over 80 programming languages. 🧑‍💻"
+	},
+	{
+	    "label": "Platform",
+  		"title": "Cisco Networking Academy",
+  		"url": "https://www.netacad.com/",
+  		"description": "Cisco's global program offering free courses in networking, cybersecurity, Python, and data science. 🌐"
 	}
+
 ]
